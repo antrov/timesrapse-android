@@ -4,8 +4,6 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.google.services)
-    alias(libs.plugins.firebase.crashlytics)
 }
 
 android {
@@ -25,14 +23,6 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".dev"
-            manifestPlaceholders["crashlyticsCollectionEnabled"] = false
-        }
-        create("uat") {
-            initWith(getByName("debug"))
-            applicationIdSuffix = ".uat"
-            isMinifyEnabled = false
-            isDebuggable = true
-            manifestPlaceholders["crashlyticsCollectionEnabled"] = true
         }
         release {
             isMinifyEnabled = true
@@ -40,21 +30,17 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            manifestPlaceholders["crashlyticsCollectionEnabled"] = true
         }
     }
-
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
     }
-
     kotlin {
         compilerOptions {
-            jvmTarget = JvmTarget.JVM_17
+            jvmTarget = JvmTarget.JVM_11
         }
     }
-
     buildFeatures {
         compose = true
     }
@@ -62,7 +48,7 @@ android {
 
 dependencies {
     // Feature modules
-    implementation(project(":feature:launcher"))
+    implementation(project(":feature"))
 
     // Coding
     implementation(libs.androidx.core.ktx)
@@ -80,11 +66,6 @@ dependencies {
     implementation(libs.koin.android)
     implementation(libs.koin.androidx.compose)
 
-    // 3rd party SDK
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.analytics)
-    implementation(libs.firebase.crashlytics)
-
     // Testing
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
@@ -95,4 +76,7 @@ dependencies {
     // Debugging
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+
+    // Logging
+    implementation(libs.timber)
 }

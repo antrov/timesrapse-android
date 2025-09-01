@@ -1,3 +1,4 @@
 <resources>
-    <string name="app_name">Launcher</string>
+    <string name="app_name">Voyeur</string>
+    <string name="accessibility_service_description">Service to detect long presses in other apps</string>
 </resources>

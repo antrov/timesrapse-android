@@ -1,6 +1,4 @@
-@file:Suppress("UnstableApiUsage")
 pluginManagement {
-    includeBuild("buildlogic")
     repositories {
         google {
             content {
@@ -13,7 +11,6 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
-
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
@@ -22,10 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Launcher"
-
+rootProject.name = "Voyeur"
 include(":app")
-include(":feature:launcher")
-include(":feature:launcher:ui")
-include(":feature:launcher:domain")
-include(":feature:launcher:data")
+include(":feature")
