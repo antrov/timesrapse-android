@@ -12,21 +12,34 @@ import android.os.IBinder
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import com.antrov.voyeur.feature.accessibility.core.GestureAccessibilityService
-import com.antrov.voyeur.feature.agent.domain.LoadOverlayCoordinatesUseCase
+import com.antrov.voyeur.feature.overlay.domain.GetOverlayStateUseCase
+import com.antrov.voyeur.feature.overlay.domain.LoadOverlayCoordinatesUseCase
+import com.antrov.voyeur.feature.overlay.domain.OverlayState
+import com.antrov.voyeur.feature.overlay.domain.SaveOverlayCoordinatesUseCase
+import com.antrov.voyeur.feature.overlay.domain.SetOverlayStateUseCase
+import com.antrov.voyeur.feature.overlay.domain.model.OverlayEvent
+import com.antrov.voyeur.feature.overlay.domain.model.OverlayType
+import com.antrov.voyeur.feature.overlay.domain.repository.OverlayEventRepository
+import com.antrov.voyeur.feature.overlay.domain.usecase.ObserveOverlayEventsUseCase
+import com.antrov.voyeur.feature.overlay.ui.manager.OverlayManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.get
-import org.koin.core.context.GlobalContext.get
 import timber.log.Timber
 
 class ForegroundService : Service() {
-
+    private val overlayManager: OverlayManager = get()
+    private val observeOverlayEventsUseCase: ObserveOverlayEventsUseCase = get()
+    private val getOverlayStateUseCase: GetOverlayStateUseCase = get()
+    private val setOverlayStateUseCase: SetOverlayStateUseCase = get()
     private val serviceScope = CoroutineScope(Dispatchers.Default + SupervisorJob())
+    private var periodicIsActive = false
     private var serviceStartTime: Long = 0
 
     override fun onCreate() {
@@ -45,11 +58,59 @@ class ForegroundService : Service() {
                 createNotification(),
                 FOREGROUND_SERVICE_TYPE_CAMERA
             )
-            startPeriodicWork()
+            overlayManager.startRecording(this)
+            setOverlayStateUseCase(OverlayState.PLACING)
+            manageOverlay()
         } catch (e: Exception) {
             Timber.e(e, "Error starting foreground service")
         }
         return START_STICKY
+    }
+
+    private fun manageOverlay() {
+        serviceScope.launch {
+            observeOverlayEventsUseCase().collectLatest { event ->
+                handleOverlayEvent(event)
+            }
+        }
+        serviceScope.launch {
+            getOverlayStateUseCase().collectLatest { state ->
+                when (state) {
+                    OverlayState.CAPTURE -> {
+                        startPeriodicWork()
+                    }
+                    else -> stopPeriodicWork()
+                }
+            }
+        }
+        serviceScope.launch {
+            get<OverlayEventRepository>().overlayEvents.collectLatest { event ->
+                Timber.d("Overlay Event: $event")
+            }
+        }
+    }
+
+    private fun handleOverlayEvent(event: OverlayEvent) {
+        when (getOverlayStateUseCase().value) {
+            OverlayState.PLACING -> {
+                if (event.overlayType != OverlayType.VIEWFINDER) return
+                when (event) {
+                    is OverlayEvent.OverlayMoved -> {
+                        Timber.d("Overlay moved to: x=${event.x}, y=${event.y}")
+                        // Save new coordinates
+                        val saveCoordinatesUC = get<SaveOverlayCoordinatesUseCase>()
+                        saveCoordinatesUC.invoke(event.x, event.y)
+                    }
+                    is OverlayEvent.OverlayTapped -> {
+                        Timber.d("Overlay tapped")
+                        setOverlayStateUseCase(OverlayState.CAPTURE)
+//                        overlayManager.setTouchable(OverlayType.VIEWFINDER, false)
+                    }
+                    else -> return
+                }
+            }
+            else -> return
+        }
     }
 
     override fun onBind(intent: Intent?): IBinder? {
@@ -78,13 +139,18 @@ class ForegroundService : Service() {
     }
 
     private fun startPeriodicWork() {
+        periodicIsActive = true
         serviceScope.launch {
-            while (isActive) {
+            while (isActive && periodicIsActive) {
                 performPeriodicTask()
                 updateNotification() // aktualizacja notyfikacji
                 delay(30000) // 30 sekund
             }
         }
+    }
+
+    private fun stopPeriodicWork() {
+        periodicIsActive = false
     }
 
     private fun updateNotification() {

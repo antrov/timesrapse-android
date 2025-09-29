@@ -3,32 +3,18 @@ package com.antrov.voyeur.ui
 import android.Manifest
 import android.app.ActivityManager
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.antrov.voyeur.feature.agent.ui.controller.FloatingOverlayController
 import com.antrov.voyeur.feature.service.core.service.ForegroundService
 import com.antrov.voyeur.ui.theme.VoyeurTheme
-import org.koin.android.ext.android.inject
 import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
 import androidx.core.content.PermissionChecker
-import com.antrov.voyeur.feature.agent.domain.SaveOverlayCoordinatesUseCase
-import com.antrov.voyeur.feature.agent.domain.SetOverlayStateUseCase
 import com.antrov.voyeur.ui.screens.home.HomeScreen
-import org.koin.android.ext.android.get
-import org.koin.core.context.GlobalContext.get
 import timber.log.Timber
 
 class MainActivity : ComponentActivity() {
@@ -38,7 +24,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        startForegroundService()
         setContent {
             VoyeurTheme {
                 HomeScreen()

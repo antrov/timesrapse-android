@@ -2,7 +2,7 @@ package com.antrov.voyeur
 
 import android.app.Application
 import com.antrov.voyeur.di.appModule
-import com.antrov.voyeur.feature.agent.di.AgentApi
+import com.antrov.voyeur.feature.overlay.di.OverlayApi
 import com.antrov.voyeur.feature.service.di.ServiceApi
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.logger.AndroidLogger
@@ -21,7 +21,7 @@ class VoyeurApplication : Application() {
         startKoin {
             logger(AndroidLogger(Level.ERROR))
             androidContext(this@VoyeurApplication)
-            modules(appModule, ServiceApi.getModule(), AgentApi.getModule())
+            modules(appModule, ServiceApi.getModule(), OverlayApi.getModule())
         }
     }
 
