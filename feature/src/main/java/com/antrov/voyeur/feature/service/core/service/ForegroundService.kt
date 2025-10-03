@@ -12,8 +12,9 @@ import android.os.IBinder
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import com.antrov.voyeur.feature.accessibility.core.GestureAccessibilityService
+import com.antrov.voyeur.feature.overlay.domain.Coordinates
 import com.antrov.voyeur.feature.overlay.domain.GetOverlayStateUseCase
-import com.antrov.voyeur.feature.overlay.domain.LoadOverlayCoordinatesUseCase
+import com.antrov.voyeur.feature.overlay.domain.LoadViewfinderOverlayCoordinatesUseCase
 import com.antrov.voyeur.feature.overlay.domain.OverlayState
 import com.antrov.voyeur.feature.overlay.domain.SaveOverlayCoordinatesUseCase
 import com.antrov.voyeur.feature.overlay.domain.SetOverlayStateUseCase
@@ -38,6 +39,7 @@ class ForegroundService : Service() {
     private val observeOverlayEventsUseCase: ObserveOverlayEventsUseCase = get()
     private val getOverlayStateUseCase: GetOverlayStateUseCase = get()
     private val setOverlayStateUseCase: SetOverlayStateUseCase = get()
+    private val loadOverlayCoordinatesUseCase: LoadViewfinderOverlayCoordinatesUseCase = get()
     private val serviceScope = CoroutineScope(Dispatchers.Default + SupervisorJob())
     private var periodicIsActive = false
     private var serviceStartTime: Long = 0
@@ -58,7 +60,6 @@ class ForegroundService : Service() {
                 createNotification(),
                 FOREGROUND_SERVICE_TYPE_CAMERA
             )
-            overlayManager.startRecording(this)
             setOverlayStateUseCase(OverlayState.PLACING)
             manageOverlay()
         } catch (e: Exception) {
@@ -75,12 +76,7 @@ class ForegroundService : Service() {
         }
         serviceScope.launch {
             getOverlayStateUseCase().collectLatest { state ->
-                when (state) {
-                    OverlayState.CAPTURE -> {
-                        startPeriodicWork()
-                    }
-                    else -> stopPeriodicWork()
-                }
+                handleOverlayStateChange(state)
             }
         }
         serviceScope.launch {
@@ -90,7 +86,26 @@ class ForegroundService : Service() {
         }
     }
 
+    private fun handleOverlayStateChange(state: OverlayState) {
+        Timber.d("Overlay state changed to: $state")
+        when (state) {
+            OverlayState.PLACING -> {
+                overlayManager.showOverlay(OverlayType.BACKGROUND, this)
+                overlayManager.showOverlay(OverlayType.VIEWFINDER, this, loadOverlayCoordinatesUseCase().topLeftPair())
+                overlayManager.hideOverlay(OverlayType.CONTROLS)
+                stopPeriodicWork()
+            }
+            OverlayState.CAPTURE -> {
+                overlayManager.showOverlay(OverlayType.BACKGROUND, this)
+                overlayManager.hideOverlay(OverlayType.VIEWFINDER)
+                overlayManager.showOverlay(OverlayType.CONTROLS, this)
+                startPeriodicWork()
+            }
+        }
+    }
+
     private fun handleOverlayEvent(event: OverlayEvent) {
+        Timber.d("Handling overlay event: $event")
         when (getOverlayStateUseCase().value) {
             OverlayState.PLACING -> {
                 if (event.overlayType != OverlayType.VIEWFINDER) return
@@ -99,17 +114,32 @@ class ForegroundService : Service() {
                         Timber.d("Overlay moved to: x=${event.x}, y=${event.y}")
                         // Save new coordinates
                         val saveCoordinatesUC = get<SaveOverlayCoordinatesUseCase>()
-                        saveCoordinatesUC.invoke(event.x, event.y)
+                        saveCoordinatesUC.invoke(
+                            Coordinates(
+                                event.x,
+                                event.y,
+                                event.centerX,
+                                event.centerY
+                            )
+                        )
                     }
                     is OverlayEvent.OverlayTapped -> {
                         Timber.d("Overlay tapped")
                         setOverlayStateUseCase(OverlayState.CAPTURE)
-//                        overlayManager.setTouchable(OverlayType.VIEWFINDER, false)
                     }
                     else -> return
                 }
             }
-            else -> return
+            OverlayState.CAPTURE -> {
+                if (event.overlayType != OverlayType.CONTROLS) return
+                when (event) {
+                    is OverlayEvent.OverlayTapped -> {
+                        Timber.d("Controls overlay tapped")
+                        setOverlayStateUseCase(OverlayState.PLACING)
+                    }
+                    else -> return
+                }
+            }
         }
     }
 
@@ -144,7 +174,7 @@ class ForegroundService : Service() {
             while (isActive && periodicIsActive) {
                 performPeriodicTask()
                 updateNotification() // aktualizacja notyfikacji
-                delay(30000) // 30 sekund
+                delay(3000) // 30 sekund
             }
         }
     }
@@ -164,12 +194,12 @@ class ForegroundService : Service() {
         super.onDestroy()
     }
 
-    private suspend fun performPeriodicTask() {
+    private fun performPeriodicTask() {
         // Twoja logika
-        val coordsUC = get<LoadOverlayCoordinatesUseCase>()
-        val coords = coordsUC.invoke() ?: Pair(0, 0)
+        val coordsUC = get<LoadViewfinderOverlayCoordinatesUseCase>()
+        val coords = coordsUC.invoke()
         Timber.d("Executing periodic task with coordinates: $coords")
-        GestureAccessibilityService.simulateTap(coords.first.toFloat(), coords.second.toFloat())
+        GestureAccessibilityService.simulateTap(coords.centerX.toFloat(), coords.centerY.toFloat())
     }
 
     companion object {

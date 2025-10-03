@@ -2,6 +2,8 @@ package com.antrov.voyeur.feature.overlay.ui.controller
 
 import android.content.Context
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -25,11 +27,16 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.antrov.voyeur.feature.overlay.domain.GetOverlayStateUseCase
-import com.antrov.voyeur.feature.overlay.domain.SetOverlayStateUseCase
+import com.antrov.voyeur.feature.overlay.domain.LoadViewfinderOverlayCoordinatesUseCase
+import com.antrov.voyeur.feature.overlay.domain.OverlayState
+import com.antrov.voyeur.feature.overlay.domain.model.OverlayEvent
 import com.antrov.voyeur.feature.overlay.domain.model.OverlayType
 import com.antrov.voyeur.feature.overlay.domain.usecase.EmitOverlayEventUseCase
 
@@ -65,17 +72,45 @@ class BackgroundOverlayController(
     context: Context,
     emitOverlayEventUseCase: EmitOverlayEventUseCase,
     private val getOverlayStateUseCase: GetOverlayStateUseCase,
+    private val loadOverlayCoordinatesUseCase: LoadViewfinderOverlayCoordinatesUseCase,
 ) : BaseOverlayController(context, emitOverlayEventUseCase) {
 
     @Composable
     override fun OverlayContent() {
         val state = getOverlayStateUseCase().collectAsStateWithLifecycle()
 
-        FramedRoundedHole(
-            modifier = Modifier.fillMaxSize(), frame = 86.dp, radius = 16.dp
-        ) {
-            Text(state.value.name)
-
+        Box(modifier = Modifier.fillMaxSize()) {
+            FramedRoundedHole(
+                modifier = Modifier.fillMaxSize(), frame = 16.dp, radius = 16.dp
+            ) {
+                Text(state.value.name, color = Color.White)
+            }
+//
+//            // Okrąg w zapisanych koordynatach - używamy Layout do absolutnego pozycjonowania
+//            if (state.value == OverlayState.CAPTURE) {
+//                val coordinates = loadOverlayCoordinatesUseCase()
+//                val density = LocalDensity.current
+//
+//                // Debug - sprawdźmy jakie są wartości
+//                println("DEBUG: Coordinates = $coordinates, density = ${density.density}")
+//
+//                Layout(
+//                    content = {
+//                        Box(
+//                            modifier = Modifier
+//                                .size(86.dp)
+//                                .clip(CircleShape)
+//                                .border(4.dp, Color.Red, CircleShape)
+//                        )
+//                    }
+//                ) { measurables, constraints ->
+//                    val placeable = measurables[0].measure(constraints)
+//
+//                    layout(constraints.maxWidth, constraints.maxHeight) {
+//                        placeable.placeRelative(coordinates.x, coordinates.y)
+//                    }
+//                }
+//            }
         }
     }
 
@@ -95,11 +130,9 @@ class BackgroundOverlayController(
                     fillType = PathFillType.EvenOdd
                     addRect(Rect(Offset.Zero, size))
                     val inner = Rect(
-                        Offset(f, f),
-                        Size(size.width - 2f, size.height - 2f).copy(
-                                width = size.width - 2f * f,
-                                height = size.height - 2f * f
-                            )
+                        Offset(f, f), Size(size.width - 2f, size.height - 2f).copy(
+                            width = size.width - 2f * f, height = size.height - 2f * f
+                        )
                     )
                     addRoundRect(RoundRect(inner, CornerRadius(r, r)))
                 }
@@ -139,23 +172,12 @@ class ControlsOverlayController(
                     .size(48.dp)
                     .clip(CircleShape)
                     .background(Color.Red)
-            )
-
-            // Stop button
-            Box(
-                modifier = Modifier
-                    .size(48.dp)
-                    .clip(MaterialTheme.shapes.small)
-                    .background(Color.Gray)
-            )
-
-            // Settings button
-            Box(
-                modifier = Modifier
-                    .size(48.dp)
-                    .clip(CircleShape)
-                    .background(Color.Blue)
-            )
+                    .pointerInput("ds") {
+                        detectTapGestures(
+                            onPress = {
+                                emitOverlayEventUseCase(OverlayEvent.OverlayTapped(OverlayType.CONTROLS))
+                            })
+                    })
         }
     }
 

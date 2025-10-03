@@ -8,21 +8,31 @@ class OverlayDataSource(private val sharedPreferences: SharedPreferences) {
     companion object Keys {
         const val OVERLAY_X_KEY = "overlay_x"
         const val OVERLAY_Y_KEY = "overlay_y"
+        const val OVERLAY_X_CENTER_KEY = "overlay_x_center"
+        const val OVERLAY_Y_CENTER_KEY = "overlay_y_center"
         const val OVERLAY_STATE_KEY = "overlay_state"
     }
 
-    fun saveCoordinates(x: Int, y: Int) {
+    fun saveViewfinderCoordinates(x: Int, y: Int, centerX: Int, centerY: Int) {
         sharedPreferences.edit().apply {
             putInt(Keys.OVERLAY_X_KEY, x)
             putInt(Keys.OVERLAY_Y_KEY, y)
+            putInt(Keys.OVERLAY_X_CENTER_KEY, centerX)
+            putInt(Keys.OVERLAY_Y_CENTER_KEY, centerY)
             apply()
         }
     }
 
-    fun getCoordinates(): Pair<Int, Int>? {
+    fun getViewfinderCoordinates(): Pair<Int, Int>? {
         val x = sharedPreferences.getInt(Keys.OVERLAY_X_KEY, Int.MIN_VALUE)
         val y = sharedPreferences.getInt(Keys.OVERLAY_Y_KEY, Int.MIN_VALUE)
         return if (x != Int.MIN_VALUE && y != Int.MIN_VALUE) Pair(x, y) else null
+    }
+
+    fun getViewfinderCenterCoordinates(): Pair<Int, Int>? {
+        val centerX = sharedPreferences.getInt(Keys.OVERLAY_X_CENTER_KEY, Int.MIN_VALUE)
+        val centerY = sharedPreferences.getInt(Keys.OVERLAY_Y_CENTER_KEY, Int.MIN_VALUE)
+        return if (centerX != Int.MIN_VALUE && centerY != Int.MIN_VALUE) Pair(centerX, centerY) else null
     }
 
     fun saveOverlayState(state: OverlayState) {

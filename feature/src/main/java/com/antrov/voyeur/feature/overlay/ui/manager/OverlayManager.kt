@@ -1,7 +1,6 @@
 package com.antrov.voyeur.feature.overlay.ui.manager
 
 import android.content.Context
-import androidx.activity.ComponentActivity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.antrov.voyeur.feature.overlay.domain.model.OverlayType
@@ -9,6 +8,8 @@ import com.antrov.voyeur.feature.overlay.ui.controller.BackgroundOverlayControll
 import com.antrov.voyeur.feature.overlay.ui.controller.BaseOverlayController
 import com.antrov.voyeur.feature.overlay.ui.controller.ControlsOverlayController
 import com.antrov.voyeur.feature.overlay.ui.controller.ViewfinderOverlayController
+import com.antrov.voyeur.feature.permissions.domain.model.Permission
+import com.antrov.voyeur.feature.permissions.ui.manager.PermissionsManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -34,6 +35,7 @@ class OverlayManager(
         centerCoordinates: Pair<Int, Int> = getDefaultPosition(overlayType)
     ) {
         Timber.d("Request to show $overlayType overlay at $centerCoordinates")
+
         viewModelScope.launch {
             val controller = getController(overlayType)
 
@@ -57,21 +59,6 @@ class OverlayManager(
         }
     }
 
-    fun toggleOverlay(overlayType: OverlayType, activity: ComponentActivity) {
-        val controller = getController(overlayType)
-        if (controller.isOverlayShown) {
-            hideOverlay(overlayType)
-        } else {
-            showOverlay(overlayType, activity)
-        }
-    }
-
-    fun showAllOverlays(activity: ComponentActivity) {
-//        showOverlay(OverlayType.VIEWFINDER, activity, Pair(100, 200))
-        showOverlay(OverlayType.BACKGROUND, activity, Pair(50, 50))
-//        showOverlay(OverlayType.CONTROLS, activity, Pair(100, 400))
-    }
-
     fun hideAllOverlays() {
         OverlayType.entries.forEach { overlayType ->
             if (getController(overlayType).isOverlayShown) {
@@ -92,32 +79,6 @@ class OverlayManager(
         }
     }
 
-    fun startRecording(context: Context) {
-        viewModelScope.launch {
-            // Show background recording indicator
-
-            // Show controls if not already visible
-            if (!viewfinderController.isOverlayShown) {
-                showOverlay(OverlayType.VIEWFINDER, context)
-            }
-
-
-            if (!backgroundController.isOverlayShown) {
-                showOverlay(OverlayType.BACKGROUND, context)
-            }
-
-            Timber.d("Recording started - overlays configured")
-        }
-    }
-
-    fun canDrawOverlays(): Boolean {
-        return viewfinderController.canDrawOverlays()
-    }
-
-    fun openOverlayPermissionSettings() {
-        viewfinderController.openOverlayPermissionSettings()
-    }
-
     private fun getController(overlayType: OverlayType): BaseOverlayController {
         return when (overlayType) {
             OverlayType.VIEWFINDER -> viewfinderController
@@ -127,7 +88,6 @@ class OverlayManager(
     }
 
     private fun getTouchableBehavior(overlayType: OverlayType): Boolean {
-        return false
         return when (overlayType) {
             OverlayType.VIEWFINDER -> true
             OverlayType.BACKGROUND -> false

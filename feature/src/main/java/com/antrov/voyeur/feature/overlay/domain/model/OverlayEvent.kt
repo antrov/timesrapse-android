@@ -4,9 +4,7 @@ package com.antrov.voyeur.feature.overlay.domain.model
  * Enumeration of overlay types for type-safe identification
  */
 enum class OverlayType {
-    VIEWFINDER,
-    BACKGROUND,
-    CONTROLS,
+    VIEWFINDER, BACKGROUND, CONTROLS,
 }
 
 /**
@@ -17,7 +15,13 @@ sealed class OverlayEvent(val overlayType: OverlayType) {
     /**
      * User moved the overlay to a new position
      */
-    data class OverlayMoved(val x: Int, val y: Int, private val type: OverlayType) : OverlayEvent(type)
+    data class OverlayMoved(
+        val x: Int,
+        val y: Int,
+        val centerX: Int,
+        val centerY: Int,
+        private val type: OverlayType
+    ) : OverlayEvent(type)
 
     /**
      * User tapped on the overlay
@@ -47,5 +51,6 @@ sealed class OverlayEvent(val overlayType: OverlayType) {
     /**
      * Overlay touch mode changed
      */
-    data class TouchModeChanged(val isTouchable: Boolean, private val type: OverlayType) : OverlayEvent(type)
+    data class TouchModeChanged(val isTouchable: Boolean, private val type: OverlayType) :
+        OverlayEvent(type)
 }

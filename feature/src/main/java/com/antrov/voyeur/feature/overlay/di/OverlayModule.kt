@@ -6,7 +6,7 @@ import com.antrov.voyeur.feature.overlay.data.OverlayDataSource
 import com.antrov.voyeur.feature.overlay.data.OverlayRepository
 import com.antrov.voyeur.feature.overlay.data.repository.OverlayEventRepositoryImpl
 import com.antrov.voyeur.feature.overlay.domain.GetOverlayStateUseCase
-import com.antrov.voyeur.feature.overlay.domain.LoadOverlayCoordinatesUseCase
+import com.antrov.voyeur.feature.overlay.domain.LoadViewfinderOverlayCoordinatesUseCase
 import com.antrov.voyeur.feature.overlay.domain.SaveOverlayCoordinatesUseCase
 import com.antrov.voyeur.feature.overlay.domain.SetOverlayStateUseCase
 import com.antrov.voyeur.feature.overlay.domain.repository.OverlayEventRepository
@@ -16,7 +16,6 @@ import com.antrov.voyeur.feature.overlay.ui.controller.ViewfinderOverlayControll
 import com.antrov.voyeur.feature.overlay.ui.controller.BackgroundOverlayController
 import com.antrov.voyeur.feature.overlay.ui.controller.ControlsOverlayController
 import com.antrov.voyeur.feature.overlay.ui.manager.OverlayManager
-import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
 val overlayModule = module {
@@ -24,7 +23,7 @@ val overlayModule = module {
     single { OverlayDataSource(get()) }
     single { OverlayRepository(get()) }
     single { SaveOverlayCoordinatesUseCase(get()) }
-    single { LoadOverlayCoordinatesUseCase(get()) }
+    single { LoadViewfinderOverlayCoordinatesUseCase(get()) }
     single { GetOverlayStateUseCase(get()) }
     single { SetOverlayStateUseCase(get()) }
 
@@ -35,7 +34,7 @@ val overlayModule = module {
 
     // New specialized overlay controllers
     single { ViewfinderOverlayController(get(), get()) }
-    single { BackgroundOverlayController(get(), get(), get()) }
+    single { BackgroundOverlayController(get(), get(), get(), get()) }
     single { ControlsOverlayController(get(), get()) }
 
     // Overlay manager to coordinate all overlays

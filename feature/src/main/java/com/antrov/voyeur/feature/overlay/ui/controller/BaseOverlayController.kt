@@ -36,8 +36,7 @@ abstract class BaseOverlayController(
         get() = overlayView != null
 
     enum class SizingBehavior(val layoutParam: Int) {
-        WRAP_CONTENT(LayoutParams.WRAP_CONTENT),
-        MATCH_PARENT(LayoutParams.MATCH_PARENT);
+        WRAP_CONTENT(LayoutParams.WRAP_CONTENT), MATCH_PARENT(LayoutParams.MATCH_PARENT);
     }
 
     protected var params = LayoutParams(
@@ -82,7 +81,7 @@ abstract class BaseOverlayController(
 
         params.width = getSizingBehavior().layoutParam
         params.height = getSizingBehavior().layoutParam
-//        params.flags = createLayoutFlags(params.flags, isTouchable)
+        params.flags = createLayoutFlags(params.flags, isTouchable)
 
         overlayLifecycleOwner = OverlayLifecycleOwner()
 
@@ -101,7 +100,7 @@ abstract class BaseOverlayController(
                 OverlayContent()
             }
 
-//            setOnTouchListener(createTouchListener(this))
+            setOnTouchListener(createTouchListener(this))
         }
 
         windowManager.addView(view, params)
@@ -114,8 +113,8 @@ abstract class BaseOverlayController(
 
     fun removeOverlay() {
         overlayView?.let {
-            overlayLifecycleOwner?.destroy()
             windowManager.removeView(it)
+            overlayLifecycleOwner?.destroy()
             overlayView = null
             overlayLifecycleOwner = null
             emitOverlayEventUseCase.tryEmit(OverlayEvent.OverlayHidden(getOverlayType()))
@@ -123,24 +122,28 @@ abstract class BaseOverlayController(
     }
 
     private fun createTouchListener(view: View): OverlayTouchListener {
-        return OverlayTouchListener(
-            onMove = { deltaX, deltaY ->
-                params = params.apply {
-                    x += deltaX.toInt()
-                    y += deltaY.toInt()
-                }
-                windowManager.updateViewLayout(view, params)
-                emitOverlayEventUseCase.tryEmit(OverlayEvent.OverlayMoved(params.x, params.y, getOverlayType()))
-            },
-            onTapInside = {
-                Timber.d("${getOverlayType()} overlay tapped")
-                emitOverlayEventUseCase.tryEmit(OverlayEvent.OverlayTapped(getOverlayType()))
-            },
-            onTapOutside = {
-                Timber.d("${getOverlayType()} overlay outside tapped")
-                emitOverlayEventUseCase.tryEmit(OverlayEvent.OutsideTapped(getOverlayType()))
+        return OverlayTouchListener(onMove = { deltaX, deltaY ->
+            params = params.apply {
+                x += deltaX.toInt()
+                y += deltaY.toInt()
             }
-        )
+            windowManager.updateViewLayout(view, params)
+            emitOverlayEventUseCase.tryEmit(
+                OverlayEvent.OverlayMoved(
+                    params.x,
+                    params.y,
+                    params.x + view.width / 2,
+                    params.y + view.height / 2,
+                    getOverlayType()
+                )
+            )
+        }, onTapInside = {
+            Timber.d("${getOverlayType()} overlay tapped")
+            emitOverlayEventUseCase.tryEmit(OverlayEvent.OverlayTapped(getOverlayType()))
+        }, onTapOutside = {
+            Timber.d("${getOverlayType()} overlay outside tapped")
+            emitOverlayEventUseCase.tryEmit(OverlayEvent.OutsideTapped(getOverlayType()))
+        })
     }
 
     fun canDrawOverlays(): Boolean {
@@ -167,7 +170,12 @@ abstract class BaseOverlayController(
         params.flags = flags
         overlayView?.let {
             windowManager.updateViewLayout(it, params)
-            emitOverlayEventUseCase.tryEmit(OverlayEvent.TouchModeChanged(isTouchable, getOverlayType()))
+            emitOverlayEventUseCase.tryEmit(
+                OverlayEvent.TouchModeChanged(
+                    isTouchable,
+                    getOverlayType()
+                )
+            )
         }
     }
 

@@ -2,30 +2,34 @@ package com.antrov.voyeur
 
 import android.app.Application
 import com.antrov.voyeur.di.appModule
-import com.antrov.voyeur.feature.overlay.di.OverlayApi
-import com.antrov.voyeur.feature.service.di.ServiceApi
+import com.antrov.voyeur.feature.overlay.di.overlayModule
+import com.antrov.voyeur.feature.permissions.di.permissionsModule
+import com.antrov.voyeur.feature.service.di.serviceModule
 import org.koin.android.ext.koin.androidContext
-import org.koin.android.logger.AndroidLogger
 import org.koin.core.context.startKoin
-import org.koin.core.logger.Level
 import timber.log.Timber
 
 class VoyeurApplication : Application() {
+
     override fun onCreate() {
         super.onCreate()
-        initLogging()
-        initDependencyInjectionTool()
-    }
 
-    private fun initDependencyInjectionTool() {
+        // Initialize Timber for logging
+//        if (BuildConfig.DEBUG) {
+            Timber.plant(Timber.DebugTree())
+//        }
+
+        // Initialize Koin
         startKoin {
-            logger(AndroidLogger(Level.ERROR))
             androidContext(this@VoyeurApplication)
-            modules(appModule, ServiceApi.getModule(), OverlayApi.getModule())
+            modules(
+                permissionsModule,
+                overlayModule,
+                serviceModule,
+                appModule,
+            )
         }
-    }
 
-    private fun initLogging() {
-        Timber.plant(Timber.DebugTree())
+        Timber.d("VoyeurApplication initialized")
     }
 }
