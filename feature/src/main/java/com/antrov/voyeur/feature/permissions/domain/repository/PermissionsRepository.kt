@@ -1,5 +1,6 @@
 package com.antrov.voyeur.feature.permissions.domain.repository
 
+import android.accessibilityservice.AccessibilityService
 import com.antrov.voyeur.feature.permissions.domain.model.Permission
 import com.antrov.voyeur.feature.permissions.domain.model.PermissionStatus
 import kotlinx.coroutines.flow.Flow

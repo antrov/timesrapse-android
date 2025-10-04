@@ -79,38 +79,50 @@ class BackgroundOverlayController(
     override fun OverlayContent() {
         val state = getOverlayStateUseCase().collectAsStateWithLifecycle()
 
-        Box(modifier = Modifier.fillMaxSize()) {
+        val color = when (state.value) {
+            OverlayState.PLACING -> Color.Cyan
+            OverlayState.CAPTURE -> Color.Black.copy(alpha = 0.8f)
+        }
+
+        val backgroundColor = when (state.value) {
+            OverlayState.PLACING -> Color.Transparent
+            OverlayState.CAPTURE -> Color.Black.copy(alpha = 0.9f)
+        }
+
+        Box(modifier = Modifier
+            .fillMaxSize()
+            .background(backgroundColor)) {
+
             FramedRoundedHole(
-                modifier = Modifier.fillMaxSize(), frame = 16.dp, radius = 16.dp
+                modifier = Modifier.fillMaxSize(), frame = 16.dp, radius = 16.dp, color = color
             ) {
                 Text(state.value.name, color = Color.White)
             }
-//
-//            // Okrąg w zapisanych koordynatach - używamy Layout do absolutnego pozycjonowania
-//            if (state.value == OverlayState.CAPTURE) {
-//                val coordinates = loadOverlayCoordinatesUseCase()
-//                val density = LocalDensity.current
-//
-//                // Debug - sprawdźmy jakie są wartości
-//                println("DEBUG: Coordinates = $coordinates, density = ${density.density}")
-//
-//                Layout(
-//                    content = {
-//                        Box(
-//                            modifier = Modifier
-//                                .size(86.dp)
-//                                .clip(CircleShape)
-//                                .border(4.dp, Color.Red, CircleShape)
-//                        )
-//                    }
-//                ) { measurables, constraints ->
-//                    val placeable = measurables[0].measure(constraints)
-//
-//                    layout(constraints.maxWidth, constraints.maxHeight) {
-//                        placeable.placeRelative(coordinates.x, coordinates.y)
-//                    }
-//                }
-//            }
+
+            // Okrąg w zapisanych koordynatach - używamy Layout do absolutnego pozycjonowania
+            if (state.value == OverlayState.CAPTURE) {
+                val coordinates = loadOverlayCoordinatesUseCase()
+                val density = LocalDensity.current
+
+                // Debug - sprawdźmy jakie są wartości
+                println("DEBUG: Coordinates = $coordinates, density = ${density.density}")
+
+                Layout(
+                    content = {
+                        Box(
+                            modifier = Modifier
+                                .size(86.dp)
+                                .clip(CircleShape)
+                                .border(4.dp, Color.Red, CircleShape)
+                        )
+                    }) { measurables, constraints ->
+                    val placeable = measurables[0].measure(constraints)
+
+                    layout(constraints.maxWidth, constraints.maxHeight) {
+                        placeable.placeRelative(coordinates.x, coordinates.y)
+                    }
+                }
+            }
         }
     }
 

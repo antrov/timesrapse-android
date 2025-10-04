@@ -1,5 +1,6 @@
 package com.antrov.voyeur.feature.permissions.domain.usecase
 
+import android.accessibilityservice.AccessibilityService
 import com.antrov.voyeur.feature.permissions.domain.model.Permission
 import com.antrov.voyeur.feature.permissions.domain.model.PermissionState
 import com.antrov.voyeur.feature.permissions.domain.model.PermissionStatus

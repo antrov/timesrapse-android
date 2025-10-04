@@ -2,7 +2,6 @@ package com.antrov.voyeur.feature.accessibility.core
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
-import android.content.Context
 import android.graphics.Path
 import android.graphics.Rect
 import android.os.Handler
@@ -11,7 +10,12 @@ import android.view.accessibility.AccessibilityEvent
 import timber.log.Timber
 
 class GestureAccessibilityService : AccessibilityService() {
+
+
     companion object {
+
+        val isServiceConnected: Boolean get() = instance != null
+
         // statyczne wywołanie z overlay
         fun simulateTap(x: Float, y: Float) {
             // znajdź instancję serwisu (przechowujemy ją w companion object)
@@ -51,7 +55,7 @@ class GestureAccessibilityService : AccessibilityService() {
         }
 
         @Volatile
-         var instance: GestureAccessibilityService? = null
+        var instance: GestureAccessibilityService? = null
     }
 
     override fun onServiceConnected() {
@@ -63,8 +67,7 @@ class GestureAccessibilityService : AccessibilityService() {
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
         Timber.d("onAccessibilityEvent: ${event.eventType} on ${event.source?.viewIdResourceName ?: "<unknown>"}")
         when (event.eventType) {
-            AccessibilityEvent.TYPE_VIEW_LONG_CLICKED,
-            AccessibilityEvent.TYPE_VIEW_CONTEXT_CLICKED -> {
+            AccessibilityEvent.TYPE_VIEW_LONG_CLICKED, AccessibilityEvent.TYPE_VIEW_CONTEXT_CLICKED -> {
 
                 // 1. Identyfikator zdarzenia
                 val viewId = event.source?.viewIdResourceName ?: "<unknown>"
@@ -80,6 +83,7 @@ class GestureAccessibilityService : AccessibilityService() {
             }
         }
     }
+
     override fun onInterrupt() = Unit
     override fun onDestroy() {
         instance = null

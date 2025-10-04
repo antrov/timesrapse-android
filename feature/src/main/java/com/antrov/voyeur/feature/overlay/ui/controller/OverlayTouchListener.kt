@@ -42,6 +42,6 @@ class OverlayTouchListener(
                 onTapOutside()
             }
         }
-        return true
+        return false
     }
 }

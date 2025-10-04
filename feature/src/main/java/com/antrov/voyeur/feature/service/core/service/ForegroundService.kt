@@ -33,6 +33,11 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.get
 import timber.log.Timber
+import java.util.concurrent.TimeUnit
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.DurationUnit
+import kotlin.time.toDuration
 
 class ForegroundService : Service() {
     private val overlayManager: OverlayManager = get()
@@ -124,7 +129,10 @@ class ForegroundService : Service() {
                         )
                     }
                     is OverlayEvent.OverlayTapped -> {
-                        Timber.d("Overlay tapped")
+                        if (!GestureAccessibilityService.isServiceConnected) {
+                            Timber.w("Accessibility service not connected, cannot capture")
+                            return
+                        }
                         setOverlayStateUseCase(OverlayState.CAPTURE)
                     }
                     else -> return
@@ -173,8 +181,8 @@ class ForegroundService : Service() {
         serviceScope.launch {
             while (isActive && periodicIsActive) {
                 performPeriodicTask()
-                updateNotification() // aktualizacja notyfikacji
-                delay(3000) // 30 sekund
+                updateNotification()
+                delay(5.minutes.inWholeMilliseconds)
             }
         }
     }

@@ -1,7 +1,11 @@
 package com.antrov.voyeur.ui.screens.home
 
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.antrov.voyeur.feature.accessibility.core.GestureAccessibilityService
 import com.antrov.voyeur.feature.permissions.domain.model.Permission
 import com.antrov.voyeur.feature.permissions.domain.model.PermissionsState
 import com.antrov.voyeur.feature.permissions.ui.manager.PermissionsManager
@@ -44,6 +48,7 @@ class HomeScreenViewModel(
     fun requestAllPermissions() {
         viewModelScope.launch {
             permissionsManager.requestAllPermissions()
+
         }
     }
 

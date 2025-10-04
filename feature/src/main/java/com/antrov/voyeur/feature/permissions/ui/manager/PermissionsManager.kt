@@ -1,7 +1,5 @@
 package com.antrov.voyeur.feature.permissions.ui.manager
 
-import android.app.Activity
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.antrov.voyeur.feature.permissions.domain.model.Permission
@@ -40,8 +38,7 @@ class PermissionsManager(
                 Timber.d("Permissions checked: ${state.permissions.size} permissions")
             } catch (e: Exception) {
                 _permissionsState.value = _permissionsState.value.copy(
-                    isLoading = false,
-                    error = e.message
+                    isLoading = false, error = e.message
                 )
                 Timber.e(e, "Error checking permissions")
             }
@@ -60,8 +57,7 @@ class PermissionsManager(
                 Timber.d("Permissions requested")
             } catch (e: Exception) {
                 _permissionsState.value = _permissionsState.value.copy(
-                    isLoading = false,
-                    error = e.message
+                    isLoading = false, error = e.message
                 )
                 Timber.e(e, "Error requesting permissions")
             }
@@ -131,15 +127,11 @@ class PermissionsManager(
      * Handle permission result from Activity.onRequestPermissionsResult
      */
     fun onPermissionResult(
-        requestCode: Int,
-        permissions: Array<out String>,
-        grantResults: IntArray
+        requestCode: Int, permissions: Array<out String>, grantResults: IntArray
     ) {
         viewModelScope.launch {
             Timber.d(
-                "Permission result - requestCode: $requestCode, " +
-                "permissions: ${permissions.joinToString()}, " +
-                "grantResults: ${grantResults.joinToString()}"
+                "Permission result - requestCode: $requestCode, " + "permissions: ${permissions.joinToString()}, " + "grantResults: ${grantResults.joinToString()}"
             )
 
             // Refresh permissions state after result
@@ -161,8 +153,7 @@ class PermissionsManager(
 
     private fun observePermissionChanges() {
         viewModelScope.launch {
-            permissionsUseCase.observePermissionChanges()
-                .collect { state ->
+            permissionsUseCase.observePermissionChanges().collect { state ->
                     _permissionsState.value = state
                 }
         }

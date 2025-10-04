@@ -1,7 +1,9 @@
 package com.antrov.voyeur.ui
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.material3.Text
@@ -9,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.lifecycleScope
+import com.antrov.voyeur.feature.accessibility.core.GestureAccessibilityService
 import com.antrov.voyeur.feature.service.core.service.ForegroundService
 import com.antrov.voyeur.ui.theme.VoyeurTheme
 import com.antrov.voyeur.feature.permissions.ui.manager.PermissionsManager
