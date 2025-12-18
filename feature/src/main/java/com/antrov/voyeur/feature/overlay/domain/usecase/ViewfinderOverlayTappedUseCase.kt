@@ -1,4 +1,4 @@
-package com.antrov.voyeur.feature.overlay.domain.usecase
+package com.antrov.myokymia.feature.overlay.domain.usecase
 
 class ViewfinderOverlayTappedUseCase {
 

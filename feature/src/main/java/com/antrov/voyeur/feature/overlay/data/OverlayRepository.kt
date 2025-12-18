@@ -1,7 +1,7 @@
-package com.antrov.voyeur.feature.overlay.data
+package com.antrov.myokymia.feature.overlay.data
 
-import com.antrov.voyeur.feature.overlay.domain.Coordinates
-import com.antrov.voyeur.feature.overlay.domain.OverlayState
+import com.antrov.myokymia.feature.overlay.domain.Coordinates
+import com.antrov.myokymia.feature.overlay.domain.OverlayState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import timber.log.Timber

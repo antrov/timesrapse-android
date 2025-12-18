@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.antrov.voyeur.feature"
+    namespace = "com.antrov.myokymia.feature"
 
     compileSdk = libs.versions.compileSdk.get().toInt()
 

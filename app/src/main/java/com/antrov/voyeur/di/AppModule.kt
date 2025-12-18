@@ -1,6 +1,6 @@
-package com.antrov.voyeur.di
+package com.antrov.myokymia.di
 
-import com.antrov.voyeur.ui.screens.home.HomeScreenViewModel
+import com.antrov.myokymia.ui.screens.home.HomeScreenViewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 

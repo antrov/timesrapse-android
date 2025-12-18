@@ -1,15 +1,15 @@
-package com.antrov.voyeur
+package com.antrov.myokymia
 
 import android.app.Application
-import com.antrov.voyeur.di.appModule
-import com.antrov.voyeur.feature.overlay.di.overlayModule
-import com.antrov.voyeur.feature.permissions.di.permissionsModule
-import com.antrov.voyeur.feature.service.di.serviceModule
+import com.antrov.myokymia.di.appModule
+import com.antrov.myokymia.feature.overlay.di.overlayModule
+import com.antrov.myokymia.feature.permissions.di.permissionsModule
+import com.antrov.myokymia.feature.service.di.serviceModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
 import timber.log.Timber
 
-class VoyeurApplication : Application() {
+class MyokymiaApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
@@ -21,7 +21,7 @@ class VoyeurApplication : Application() {
 
         // Initialize Koin
         startKoin {
-            androidContext(this@VoyeurApplication)
+            androidContext(this@MyokymiaApplication)
             modules(
                 permissionsModule,
                 overlayModule,
@@ -30,6 +30,6 @@ class VoyeurApplication : Application() {
             )
         }
 
-        Timber.d("VoyeurApplication initialized")
+        Timber.d("MyokymiaApplication initialized")
     }
 }

@@ -1,4 +1,4 @@
-package com.antrov.voyeur.feature.service.core.service
+package com.antrov.myokymia.feature.service.core.service
 
 import android.R
 import android.app.Notification
@@ -11,18 +11,18 @@ import android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
-import com.antrov.voyeur.feature.accessibility.core.GestureAccessibilityService
-import com.antrov.voyeur.feature.overlay.domain.Coordinates
-import com.antrov.voyeur.feature.overlay.domain.GetOverlayStateUseCase
-import com.antrov.voyeur.feature.overlay.domain.LoadViewfinderOverlayCoordinatesUseCase
-import com.antrov.voyeur.feature.overlay.domain.OverlayState
-import com.antrov.voyeur.feature.overlay.domain.SaveOverlayCoordinatesUseCase
-import com.antrov.voyeur.feature.overlay.domain.SetOverlayStateUseCase
-import com.antrov.voyeur.feature.overlay.domain.model.OverlayEvent
-import com.antrov.voyeur.feature.overlay.domain.model.OverlayType
-import com.antrov.voyeur.feature.overlay.domain.repository.OverlayEventRepository
-import com.antrov.voyeur.feature.overlay.domain.usecase.ObserveOverlayEventsUseCase
-import com.antrov.voyeur.feature.overlay.ui.manager.OverlayManager
+import com.antrov.myokymia.feature.accessibility.core.GestureAccessibilityService
+import com.antrov.myokymia.feature.overlay.domain.Coordinates
+import com.antrov.myokymia.feature.overlay.domain.GetOverlayStateUseCase
+import com.antrov.myokymia.feature.overlay.domain.LoadViewfinderOverlayCoordinatesUseCase
+import com.antrov.myokymia.feature.overlay.domain.OverlayState
+import com.antrov.myokymia.feature.overlay.domain.SaveOverlayCoordinatesUseCase
+import com.antrov.myokymia.feature.overlay.domain.SetOverlayStateUseCase
+import com.antrov.myokymia.feature.overlay.domain.model.OverlayEvent
+import com.antrov.myokymia.feature.overlay.domain.model.OverlayType
+import com.antrov.myokymia.feature.overlay.domain.repository.OverlayEventRepository
+import com.antrov.myokymia.feature.overlay.domain.usecase.ObserveOverlayEventsUseCase
+import com.antrov.myokymia.feature.overlay.ui.manager.OverlayManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -36,6 +36,7 @@ import timber.log.Timber
 import java.util.concurrent.TimeUnit
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 import kotlin.time.DurationUnit
 import kotlin.time.toDuration
 
@@ -182,7 +183,7 @@ class ForegroundService : Service() {
             while (isActive && periodicIsActive) {
                 performPeriodicTask()
                 updateNotification()
-                delay(5.minutes.inWholeMilliseconds)
+                delay(30.seconds.inWholeMilliseconds)
             }
         }
     }

@@ -1,6 +1,6 @@
-package com.antrov.voyeur.feature.overlay.domain.repository
+package com.antrov.myokymia.feature.overlay.domain.repository
 
-import com.antrov.voyeur.feature.overlay.domain.model.OverlayEvent
+import com.antrov.myokymia.feature.overlay.domain.model.OverlayEvent
 import kotlinx.coroutines.flow.Flow
 
 /**

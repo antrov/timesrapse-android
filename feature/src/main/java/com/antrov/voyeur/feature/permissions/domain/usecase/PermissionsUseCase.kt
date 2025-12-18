@@ -1,11 +1,11 @@
-package com.antrov.voyeur.feature.permissions.domain.usecase
+package com.antrov.myokymia.feature.permissions.domain.usecase
 
 import android.accessibilityservice.AccessibilityService
-import com.antrov.voyeur.feature.permissions.domain.model.Permission
-import com.antrov.voyeur.feature.permissions.domain.model.PermissionState
-import com.antrov.voyeur.feature.permissions.domain.model.PermissionStatus
-import com.antrov.voyeur.feature.permissions.domain.model.PermissionsState
-import com.antrov.voyeur.feature.permissions.domain.repository.PermissionsRepository
+import com.antrov.myokymia.feature.permissions.domain.model.Permission
+import com.antrov.myokymia.feature.permissions.domain.model.PermissionState
+import com.antrov.myokymia.feature.permissions.domain.model.PermissionStatus
+import com.antrov.myokymia.feature.permissions.domain.model.PermissionsState
+import com.antrov.myokymia.feature.permissions.domain.repository.PermissionsRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import timber.log.Timber

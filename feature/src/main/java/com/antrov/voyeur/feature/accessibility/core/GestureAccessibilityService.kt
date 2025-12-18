@@ -1,4 +1,4 @@
-package com.antrov.voyeur.feature.accessibility.core
+package com.antrov.myokymia.feature.accessibility.core
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription

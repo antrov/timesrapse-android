@@ -1,4 +1,4 @@
-package com.antrov.voyeur.ui.screens.home
+package com.antrov.myokymia.ui.screens.home
 
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Arrangement
@@ -25,10 +25,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.antrov.voyeur.feature.permissions.domain.model.Permission
-import com.antrov.voyeur.feature.permissions.domain.model.PermissionState
-import com.antrov.voyeur.feature.permissions.domain.model.PermissionStatus
-import com.antrov.voyeur.feature.permissions.ui.manager.PermissionsManager
+import com.antrov.myokymia.feature.permissions.domain.model.Permission
+import com.antrov.myokymia.feature.permissions.domain.model.PermissionState
+import com.antrov.myokymia.feature.permissions.domain.model.PermissionStatus
+import com.antrov.myokymia.feature.permissions.ui.manager.PermissionsManager
 
 @Composable
 fun HomeScreen(

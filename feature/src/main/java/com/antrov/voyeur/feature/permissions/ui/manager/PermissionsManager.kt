@@ -1,10 +1,10 @@
-package com.antrov.voyeur.feature.permissions.ui.manager
+package com.antrov.myokymia.feature.permissions.ui.manager
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.antrov.voyeur.feature.permissions.domain.model.Permission
-import com.antrov.voyeur.feature.permissions.domain.model.PermissionsState
-import com.antrov.voyeur.feature.permissions.domain.usecase.PermissionsUseCase
+import com.antrov.myokymia.feature.permissions.domain.model.Permission
+import com.antrov.myokymia.feature.permissions.domain.model.PermissionsState
+import com.antrov.myokymia.feature.permissions.domain.usecase.PermissionsUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

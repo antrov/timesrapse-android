@@ -1,4 +1,4 @@
-package com.antrov.voyeur.feature.permissions.domain.model
+package com.antrov.myokymia.feature.permissions.domain.model
 
 /**
  * Represents the state of a permission

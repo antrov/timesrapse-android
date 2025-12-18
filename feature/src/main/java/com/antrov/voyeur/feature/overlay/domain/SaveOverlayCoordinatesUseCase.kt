@@ -1,6 +1,6 @@
-package com.antrov.voyeur.feature.overlay.domain
+package com.antrov.myokymia.feature.overlay.domain
 
-import com.antrov.voyeur.feature.overlay.data.OverlayRepository
+import com.antrov.myokymia.feature.overlay.data.OverlayRepository
 
 class SaveOverlayCoordinatesUseCase(private val repository: OverlayRepository) {
     operator fun invoke(coordinates: Coordinates) {

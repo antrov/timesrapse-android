@@ -1,4 +1,4 @@
-package com.antrov.voyeur.feature.overlay.di
+package com.antrov.myokymia.feature.overlay.di
 
 object OverlayApi {
     fun getModule() = overlayModule

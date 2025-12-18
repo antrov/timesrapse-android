@@ -1,4 +1,4 @@
-package com.antrov.voyeur.feature.overlay.domain
+package com.antrov.myokymia.feature.overlay.domain
 
 enum class OverlayState {
     PLACING,

@@ -1,7 +1,7 @@
-package com.antrov.voyeur.feature.service.di
+package com.antrov.myokymia.feature.service.di
 
 
-import com.antrov.voyeur.feature.overlay.di.OverlayApi
+import com.antrov.myokymia.feature.overlay.di.OverlayApi
 import org.koin.dsl.module
 
 val serviceModule = module {

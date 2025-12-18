@@ -1,7 +1,7 @@
-package com.antrov.voyeur.feature.overlay.data.repository
+package com.antrov.myokymia.feature.overlay.data.repository
 
-import com.antrov.voyeur.feature.overlay.domain.model.OverlayEvent
-import com.antrov.voyeur.feature.overlay.domain.repository.OverlayEventRepository
+import com.antrov.myokymia.feature.overlay.domain.model.OverlayEvent
+import com.antrov.myokymia.feature.overlay.domain.repository.OverlayEventRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow

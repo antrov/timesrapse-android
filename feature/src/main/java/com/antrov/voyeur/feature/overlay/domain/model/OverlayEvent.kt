@@ -1,4 +1,4 @@
-package com.antrov.voyeur.feature.overlay.domain.model
+package com.antrov.myokymia.feature.overlay.domain.model
 
 /**
  * Enumeration of overlay types for type-safe identification

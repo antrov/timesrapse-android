@@ -1,15 +1,15 @@
-package com.antrov.voyeur.feature.overlay.ui.manager
+package com.antrov.myokymia.feature.overlay.ui.manager
 
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.antrov.voyeur.feature.overlay.domain.model.OverlayType
-import com.antrov.voyeur.feature.overlay.ui.controller.BackgroundOverlayController
-import com.antrov.voyeur.feature.overlay.ui.controller.BaseOverlayController
-import com.antrov.voyeur.feature.overlay.ui.controller.ControlsOverlayController
-import com.antrov.voyeur.feature.overlay.ui.controller.ViewfinderOverlayController
-import com.antrov.voyeur.feature.permissions.domain.model.Permission
-import com.antrov.voyeur.feature.permissions.ui.manager.PermissionsManager
+import com.antrov.myokymia.feature.overlay.domain.model.OverlayType
+import com.antrov.myokymia.feature.overlay.ui.controller.BackgroundOverlayController
+import com.antrov.myokymia.feature.overlay.ui.controller.BaseOverlayController
+import com.antrov.myokymia.feature.overlay.ui.controller.ControlsOverlayController
+import com.antrov.myokymia.feature.overlay.ui.controller.ViewfinderOverlayController
+import com.antrov.myokymia.feature.permissions.domain.model.Permission
+import com.antrov.myokymia.feature.permissions.ui.manager.PermissionsManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

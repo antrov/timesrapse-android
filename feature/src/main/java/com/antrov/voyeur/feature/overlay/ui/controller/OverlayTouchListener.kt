@@ -1,4 +1,4 @@
-package com.antrov.voyeur.feature.overlay.ui.controller
+package com.antrov.myokymia.feature.overlay.ui.controller
 
 import android.view.MotionEvent
 import android.view.View

@@ -1,4 +1,4 @@
-package com.antrov.voyeur.ui
+package com.antrov.myokymia.ui
 
 import android.content.Intent
 import android.net.Uri
@@ -11,11 +11,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.lifecycleScope
-import com.antrov.voyeur.feature.accessibility.core.GestureAccessibilityService
-import com.antrov.voyeur.feature.service.core.service.ForegroundService
-import com.antrov.voyeur.ui.theme.VoyeurTheme
-import com.antrov.voyeur.feature.permissions.ui.manager.PermissionsManager
-import com.antrov.voyeur.ui.screens.home.HomeScreen
+import com.antrov.myokymia.feature.accessibility.core.GestureAccessibilityService
+import com.antrov.myokymia.feature.service.core.service.ForegroundService
+import com.antrov.myokymia.ui.theme.MyokymiaTheme
+import com.antrov.myokymia.feature.permissions.ui.manager.PermissionsManager
+import com.antrov.myokymia.ui.screens.home.HomeScreen
 import org.koin.android.ext.android.get
 import org.koin.core.parameter.parametersOf
 import timber.log.Timber
@@ -36,7 +36,7 @@ class MainActivity : ComponentActivity() {
         }
 
         setContent {
-            VoyeurTheme {
+            MyokymiaTheme {
                 HomeScreen(permissionsManager = permissionsManager)
             }
         }
@@ -103,7 +103,7 @@ class MainActivity : ComponentActivity() {
     @Preview(showBackground = true)
     @Composable
     fun GreetingPreview() {
-        VoyeurTheme {
+        MyokymiaTheme {
             Greeting("Android")
         }
     }

@@ -1,6 +1,6 @@
-package com.antrov.voyeur.feature.overlay.domain
+package com.antrov.myokymia.feature.overlay.domain
 
-import com.antrov.voyeur.feature.overlay.data.OverlayRepository
+import com.antrov.myokymia.feature.overlay.data.OverlayRepository
 
 data class Coordinates(val x: Int, val y: Int, val centerX: Int, val centerY: Int) {
     fun centerPair() = Pair(centerX, centerY)

@@ -1,21 +1,21 @@
-package com.antrov.voyeur.feature.overlay.di
+package com.antrov.myokymia.feature.overlay.di
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.antrov.voyeur.feature.overlay.data.OverlayDataSource
-import com.antrov.voyeur.feature.overlay.data.OverlayRepository
-import com.antrov.voyeur.feature.overlay.data.repository.OverlayEventRepositoryImpl
-import com.antrov.voyeur.feature.overlay.domain.GetOverlayStateUseCase
-import com.antrov.voyeur.feature.overlay.domain.LoadViewfinderOverlayCoordinatesUseCase
-import com.antrov.voyeur.feature.overlay.domain.SaveOverlayCoordinatesUseCase
-import com.antrov.voyeur.feature.overlay.domain.SetOverlayStateUseCase
-import com.antrov.voyeur.feature.overlay.domain.repository.OverlayEventRepository
-import com.antrov.voyeur.feature.overlay.domain.usecase.EmitOverlayEventUseCase
-import com.antrov.voyeur.feature.overlay.domain.usecase.ObserveOverlayEventsUseCase
-import com.antrov.voyeur.feature.overlay.ui.controller.ViewfinderOverlayController
-import com.antrov.voyeur.feature.overlay.ui.controller.BackgroundOverlayController
-import com.antrov.voyeur.feature.overlay.ui.controller.ControlsOverlayController
-import com.antrov.voyeur.feature.overlay.ui.manager.OverlayManager
+import com.antrov.myokymia.feature.overlay.data.OverlayDataSource
+import com.antrov.myokymia.feature.overlay.data.OverlayRepository
+import com.antrov.myokymia.feature.overlay.data.repository.OverlayEventRepositoryImpl
+import com.antrov.myokymia.feature.overlay.domain.GetOverlayStateUseCase
+import com.antrov.myokymia.feature.overlay.domain.LoadViewfinderOverlayCoordinatesUseCase
+import com.antrov.myokymia.feature.overlay.domain.SaveOverlayCoordinatesUseCase
+import com.antrov.myokymia.feature.overlay.domain.SetOverlayStateUseCase
+import com.antrov.myokymia.feature.overlay.domain.repository.OverlayEventRepository
+import com.antrov.myokymia.feature.overlay.domain.usecase.EmitOverlayEventUseCase
+import com.antrov.myokymia.feature.overlay.domain.usecase.ObserveOverlayEventsUseCase
+import com.antrov.myokymia.feature.overlay.ui.controller.ViewfinderOverlayController
+import com.antrov.myokymia.feature.overlay.ui.controller.BackgroundOverlayController
+import com.antrov.myokymia.feature.overlay.ui.controller.ControlsOverlayController
+import com.antrov.myokymia.feature.overlay.ui.manager.OverlayManager
 import org.koin.dsl.module
 
 val overlayModule = module {

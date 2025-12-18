@@ -1,10 +1,10 @@
-package com.antrov.voyeur.feature.permissions.di
+package com.antrov.myokymia.feature.permissions.di
 
 import androidx.activity.ComponentActivity
-import com.antrov.voyeur.feature.permissions.data.repository.PermissionsRepositoryImpl
-import com.antrov.voyeur.feature.permissions.domain.repository.PermissionsRepository
-import com.antrov.voyeur.feature.permissions.domain.usecase.PermissionsUseCase
-import com.antrov.voyeur.feature.permissions.ui.manager.PermissionsManager
+import com.antrov.myokymia.feature.permissions.data.repository.PermissionsRepositoryImpl
+import com.antrov.myokymia.feature.permissions.domain.repository.PermissionsRepository
+import com.antrov.myokymia.feature.permissions.domain.usecase.PermissionsUseCase
+import com.antrov.myokymia.feature.permissions.ui.manager.PermissionsManager
 import org.koin.core.parameter.parametersOf
 import org.koin.dsl.module
 

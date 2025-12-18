@@ -1,14 +1,14 @@
-package com.antrov.voyeur.ui.screens.home
+package com.antrov.myokymia.ui.screens.home
 
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.antrov.voyeur.feature.accessibility.core.GestureAccessibilityService
-import com.antrov.voyeur.feature.permissions.domain.model.Permission
-import com.antrov.voyeur.feature.permissions.domain.model.PermissionsState
-import com.antrov.voyeur.feature.permissions.ui.manager.PermissionsManager
+import com.antrov.myokymia.feature.accessibility.core.GestureAccessibilityService
+import com.antrov.myokymia.feature.permissions.domain.model.Permission
+import com.antrov.myokymia.feature.permissions.domain.model.PermissionsState
+import com.antrov.myokymia.feature.permissions.ui.manager.PermissionsManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

@@ -1,4 +1,4 @@
-package com.antrov.voyeur.feature.permissions.di;
+package com.antrov.myokymia.feature.permissions.di;
 
 object PermissionsApi {
     fun getModule() = permissionsModule

@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace = "com.antrov.voyeur"
+    namespace = "com.antrov.myokymia"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.antrov.voyeur"
+        applicationId = "com.antrov.myokymia"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 1

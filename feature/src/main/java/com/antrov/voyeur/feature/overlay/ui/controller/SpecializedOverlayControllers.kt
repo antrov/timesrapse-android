@@ -1,4 +1,4 @@
-package com.antrov.voyeur.feature.overlay.ui.controller
+package com.antrov.myokymia.feature.overlay.ui.controller
 
 import android.content.Context
 import androidx.compose.foundation.background
@@ -33,12 +33,12 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.antrov.voyeur.feature.overlay.domain.GetOverlayStateUseCase
-import com.antrov.voyeur.feature.overlay.domain.LoadViewfinderOverlayCoordinatesUseCase
-import com.antrov.voyeur.feature.overlay.domain.OverlayState
-import com.antrov.voyeur.feature.overlay.domain.model.OverlayEvent
-import com.antrov.voyeur.feature.overlay.domain.model.OverlayType
-import com.antrov.voyeur.feature.overlay.domain.usecase.EmitOverlayEventUseCase
+import com.antrov.myokymia.feature.overlay.domain.GetOverlayStateUseCase
+import com.antrov.myokymia.feature.overlay.domain.LoadViewfinderOverlayCoordinatesUseCase
+import com.antrov.myokymia.feature.overlay.domain.OverlayState
+import com.antrov.myokymia.feature.overlay.domain.model.OverlayEvent
+import com.antrov.myokymia.feature.overlay.domain.model.OverlayType
+import com.antrov.myokymia.feature.overlay.domain.usecase.EmitOverlayEventUseCase
 
 
 /**

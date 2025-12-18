@@ -1,4 +1,4 @@
-package com.antrov.voyeur.ui.theme
+package com.antrov.myokymia.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

@@ -1,7 +1,7 @@
-package com.antrov.voyeur.feature.overlay.domain.usecase
+package com.antrov.myokymia.feature.overlay.domain.usecase
 
-import com.antrov.voyeur.feature.overlay.domain.model.OverlayEvent
-import com.antrov.voyeur.feature.overlay.domain.repository.OverlayEventRepository
+import com.antrov.myokymia.feature.overlay.domain.model.OverlayEvent
+import com.antrov.myokymia.feature.overlay.domain.repository.OverlayEventRepository
 import kotlinx.coroutines.flow.Flow
 
 /**

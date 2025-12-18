@@ -1,7 +1,7 @@
-package com.antrov.voyeur.feature.overlay.data
+package com.antrov.myokymia.feature.overlay.data
 
 import android.content.SharedPreferences
-import com.antrov.voyeur.feature.overlay.domain.OverlayState
+import com.antrov.myokymia.feature.overlay.domain.OverlayState
 
 class OverlayDataSource(private val sharedPreferences: SharedPreferences) {
 

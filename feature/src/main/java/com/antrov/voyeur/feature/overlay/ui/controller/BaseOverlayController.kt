@@ -1,4 +1,4 @@
-package com.antrov.voyeur.feature.overlay.ui.controller
+package com.antrov.myokymia.feature.overlay.ui.controller
 
 import android.app.Activity
 import android.content.Context
@@ -16,9 +16,9 @@ import androidx.core.net.toUri
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
-import com.antrov.voyeur.feature.overlay.domain.model.OverlayEvent
-import com.antrov.voyeur.feature.overlay.domain.model.OverlayType
-import com.antrov.voyeur.feature.overlay.domain.usecase.EmitOverlayEventUseCase
+import com.antrov.myokymia.feature.overlay.domain.model.OverlayEvent
+import com.antrov.myokymia.feature.overlay.domain.model.OverlayType
+import com.antrov.myokymia.feature.overlay.domain.usecase.EmitOverlayEventUseCase
 import timber.log.Timber
 
 /**

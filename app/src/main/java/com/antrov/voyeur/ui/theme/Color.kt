@@ -1,4 +1,4 @@
-package com.antrov.voyeur.ui.theme
+package com.antrov.myokymia.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

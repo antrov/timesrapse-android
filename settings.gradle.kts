@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Voyeur"
+rootProject.name = "Myokymia"
 include(":app")
 include(":feature")

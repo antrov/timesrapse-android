@@ -1,4 +1,4 @@
-package com.antrov.voyeur
+package com.antrov.myokymia
 
 import org.junit.Test
 

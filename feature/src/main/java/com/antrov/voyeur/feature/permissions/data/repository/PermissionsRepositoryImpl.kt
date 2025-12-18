@@ -1,4 +1,4 @@
-package com.antrov.voyeur.feature.permissions.data.repository
+package com.antrov.myokymia.feature.permissions.data.repository
 
 import android.app.Activity
 import android.content.Context
@@ -9,10 +9,10 @@ import android.os.Build
 import android.provider.Settings
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import com.antrov.voyeur.feature.permissions.domain.model.Permission
-import com.antrov.voyeur.feature.permissions.domain.model.PermissionState
-import com.antrov.voyeur.feature.permissions.domain.model.PermissionStatus
-import com.antrov.voyeur.feature.permissions.domain.repository.PermissionsRepository
+import com.antrov.myokymia.feature.permissions.domain.model.Permission
+import com.antrov.myokymia.feature.permissions.domain.model.PermissionState
+import com.antrov.myokymia.feature.permissions.domain.model.PermissionStatus
+import com.antrov.myokymia.feature.permissions.domain.repository.PermissionsRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
