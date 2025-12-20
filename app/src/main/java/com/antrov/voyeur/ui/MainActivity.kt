@@ -15,7 +15,7 @@ import com.antrov.myokymia.feature.accessibility.core.GestureAccessibilityServic
 import com.antrov.myokymia.feature.service.core.service.ForegroundService
 import com.antrov.myokymia.ui.theme.MyokymiaTheme
 import com.antrov.myokymia.feature.permissions.ui.manager.PermissionsManager
-import com.antrov.myokymia.ui.manager.LauncherManager
+import com.antrov.myokymia.feature.launcher.domain.LauncherManager
 import com.antrov.myokymia.ui.screens.home.HomeScreen
 import org.koin.android.ext.android.get
 import org.koin.android.ext.android.inject

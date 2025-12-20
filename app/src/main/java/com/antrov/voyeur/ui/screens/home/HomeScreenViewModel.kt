@@ -21,6 +21,7 @@ sealed interface HomeScreenEffect {
     data object RequestDefaultLauncher : HomeScreenEffect
     data object RequestClearDefaultLauncher : HomeScreenEffect
     data class LaunchApp(val packageName: String) : HomeScreenEffect
+    data object OpenAccessibilitySettings : HomeScreenEffect
 }
 
 class HomeScreenViewModel(
@@ -133,6 +134,12 @@ class HomeScreenViewModel(
     fun clearDefaultLauncher() {
         viewModelScope.launch {
             _effect.send(HomeScreenEffect.RequestClearDefaultLauncher)
+        }
+    }
+
+    fun openAccessibilitySettings() {
+        viewModelScope.launch {
+            _effect.send(HomeScreenEffect.OpenAccessibilitySettings)
         }
     }
 

@@ -2,6 +2,7 @@ package com.antrov.myokymia
 
 import android.app.Application
 import com.antrov.myokymia.di.appModule
+import com.antrov.myokymia.feature.launcher.di.launcherModule
 import com.antrov.myokymia.feature.overlay.di.overlayModule
 import com.antrov.myokymia.feature.permissions.di.permissionsModule
 import com.antrov.myokymia.feature.service.di.serviceModule
@@ -26,6 +27,7 @@ class MyokymiaApplication : Application() {
                 permissionsModule,
                 overlayModule,
                 serviceModule,
+                launcherModule,
                 appModule,
             )
         }

@@ -1,5 +1,8 @@
 package com.antrov.myokymia.ui.screens.home
 
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -31,7 +34,7 @@ import com.antrov.myokymia.feature.permissions.domain.model.Permission
 import com.antrov.myokymia.feature.permissions.domain.model.PermissionState
 import com.antrov.myokymia.feature.permissions.domain.model.PermissionStatus
 import com.antrov.myokymia.feature.permissions.ui.manager.PermissionsManager
-import com.antrov.myokymia.ui.manager.LauncherManager
+import com.antrov.myokymia.feature.launcher.domain.LauncherManager
 import timber.log.Timber
 
 
@@ -70,6 +73,20 @@ fun HomeScreen(
                     } else {
                         Timber.e("Cannot launch app, no launch intent for package: ${effect.packageName}")
                     }
+                }
+                HomeScreenEffect.OpenAccessibilitySettings -> {
+                    val accessibilityIntent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                    }
+                    runCatching { context.startActivity(accessibilityIntent) }
+                        .onFailure { error ->
+                            Timber.e(error, "Failed to open accessibility settings, falling back to app details")
+                            val fallbackIntent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                                data = Uri.fromParts("package", context.packageName, null)
+                                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                            }
+                            context.startActivity(fallbackIntent)
+                        }
                 }
             }
         }
@@ -126,6 +143,13 @@ fun HomeScreen(
                 onClick = { viewModel.clearDefaultLauncher() }
             ) {
                 Text(text = "Zrezygnuj z launchera")
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+            Button(
+                onClick = { viewModel.openAccessibilitySettings() }
+            ) {
+                Text(text = "Otwórz ustawienia dostępności")
             }
         }
     }
