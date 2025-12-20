@@ -59,7 +59,7 @@ class MainActivity : ComponentActivity() {
             permissionsManager.requestAllPermissions()
         } else {
             Timber.d("All permissions granted, starting service...")
-//            startForegroundServiceIfNeeded()
+            startForegroundServiceIfNeeded()
         }
     }
 

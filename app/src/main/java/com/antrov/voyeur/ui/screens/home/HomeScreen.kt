@@ -1,6 +1,5 @@
 package com.antrov.myokymia.ui.screens.home
 
-import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -33,13 +32,13 @@ import com.antrov.myokymia.feature.permissions.domain.model.PermissionState
 import com.antrov.myokymia.feature.permissions.domain.model.PermissionStatus
 import com.antrov.myokymia.feature.permissions.ui.manager.PermissionsManager
 import com.antrov.myokymia.ui.manager.LauncherManager
-import kotlinx.coroutines.flow.collect
 import timber.log.Timber
+
 
 @Composable
 fun HomeScreen(
     permissionsManager: PermissionsManager,
-    launcherManager: LauncherManager
+    launcherManager: LauncherManager,
 ) {
     val context = LocalContext.current
     val viewModel = remember {
@@ -63,6 +62,14 @@ fun HomeScreen(
                 }
                 HomeScreenEffect.RequestClearDefaultLauncher -> {
                     launcherManager.launchClearDefaultLauncher(context)
+                }
+                is HomeScreenEffect.LaunchApp -> {
+                    val launchIntent = context.packageManager.getLaunchIntentForPackage(effect.packageName)
+                    if (launchIntent != null) {
+                        context.startActivity(launchIntent)
+                    } else {
+                        Timber.e("Cannot launch app, no launch intent for package: ${effect.packageName}")
+                    }
                 }
             }
         }
