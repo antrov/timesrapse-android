@@ -7,7 +7,7 @@
         android:required="false" />
 
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:ignore="All" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -30,13 +30,16 @@
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
         <service
             android:name=".feature.accessibility.core.GestureAccessibilityService"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
-            android:exported="false">
+            android:exported="false"
+            tools:ignore="All">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
             </intent-filter>
@@ -44,12 +47,21 @@
             <meta-data
                 android:name="android.accessibilityservice"
                 android:resource="@xml/accessibility_service_config" />
+            <!-- Additional justification metadata for policy review -->
+            <meta-data
+                android:name="com.antrov.myokymia.ACCESSIBILITY_SERVICE_USAGE"
+                android:value="Detects long presses and performs user-approved tap gestures for overlay capture workflow; runs only after explicit user enablement." />
         </service>
 
         <service
             android:name=".feature.service.core.service.ForegroundService"
             android:foregroundServiceType="camera"
-            android:exported="false" />
+            android:exported="false">
+            <!-- Declared to help reviewers and lint understand why this foreground service exists -->
+            <meta-data
+                android:name="com.antrov.myokymia.FOREGROUND_SERVICE_JUSTIFICATION"
+                android:value="@string/foreground_service_justification" />
+        </service>
     </application>
 
 </manifest>

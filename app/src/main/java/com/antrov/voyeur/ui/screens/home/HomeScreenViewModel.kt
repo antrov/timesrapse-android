@@ -1,19 +1,22 @@
 package com.antrov.myokymia.ui.screens.home
 
-import android.content.Intent
-import android.net.Uri
-import android.provider.Settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.antrov.myokymia.feature.accessibility.core.GestureAccessibilityService
 import com.antrov.myokymia.feature.permissions.domain.model.Permission
 import com.antrov.myokymia.feature.permissions.domain.model.PermissionsState
 import com.antrov.myokymia.feature.permissions.ui.manager.PermissionsManager
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import timber.log.Timber
+
+sealed interface HomeScreenEffect {
+    data object RequestDefaultLauncher : HomeScreenEffect
+    data object RequestClearDefaultLauncher : HomeScreenEffect
+}
 
 class HomeScreenViewModel(
     private val permissionsManager: PermissionsManager
@@ -21,6 +24,9 @@ class HomeScreenViewModel(
 
     private val _permissionsState = MutableStateFlow(PermissionsState())
     val permissionsState: StateFlow<PermissionsState> = _permissionsState.asStateFlow()
+
+    private val _effect = Channel<HomeScreenEffect>()
+    val effect = _effect.receiveAsFlow()
 
     init {
         observePermissions()
@@ -80,5 +86,33 @@ class HomeScreenViewModel(
      */
     fun clearPermissionError() {
         permissionsManager.clearError()
+    }
+
+    /**
+     * Called when screen resumes - refreshes permission state
+     */
+    fun onResume() {
+        viewModelScope.launch {
+//            permissionsManager.checkPermissions()
+            Timber.d("Permissions refreshed on resume")
+        }
+    }
+
+    /**
+     * Set this app as the default launcher
+     */
+    fun setAsDefaultLauncher() {
+        viewModelScope.launch {
+            _effect.send(HomeScreenEffect.RequestDefaultLauncher)
+        }
+    }
+
+    /**
+     * Clear this app as the default launcher (open settings)
+     */
+    fun clearDefaultLauncher() {
+        viewModelScope.launch {
+            _effect.send(HomeScreenEffect.RequestClearDefaultLauncher)
+        }
     }
 }

@@ -6,8 +6,7 @@
     android:canRetrieveWindowContent="true"
     android:canPerformGestures="true"
     android:description="@string/accessibility_service_description"
+    android:settingsActivity="com.antrov.myokymia.ui.MainActivity"
 
     android:accessibilityFlags="flagReportViewIds|flagRequestEnhancedWebAccessibility"
     />
-
-<!-- "typeViewLongClicked" -->

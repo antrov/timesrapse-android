@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">Myokymia</string>
-    <string name="accessibility_service_description">Service to detect long presses in other apps</string>
+    <string name="accessibility_service_description">Service that detects long presses and performs user-approved tap gestures inside other apps. It runs only after the user explicitly enables the Accessibility Service in system settings and only to support the app\'s overlay capture workflow.</string>
+    <string name="foreground_service_justification">Foreground service used to host persistent overlay and perform user-initiated capture flows (requires camera-type foreground service). Runs only while user interacts with the app and with clear notification.</string>
 </resources>

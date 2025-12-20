@@ -15,8 +15,10 @@ import com.antrov.myokymia.feature.accessibility.core.GestureAccessibilityServic
 import com.antrov.myokymia.feature.service.core.service.ForegroundService
 import com.antrov.myokymia.ui.theme.MyokymiaTheme
 import com.antrov.myokymia.feature.permissions.ui.manager.PermissionsManager
+import com.antrov.myokymia.ui.manager.LauncherManager
 import com.antrov.myokymia.ui.screens.home.HomeScreen
 import org.koin.android.ext.android.get
+import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
 import timber.log.Timber
 import kotlinx.coroutines.launch
@@ -26,6 +28,8 @@ class MainActivity : ComponentActivity() {
     private val permissionsManager: PermissionsManager by lazy {
         get { parametersOf(this) }
     }
+
+    private val launcherManager: LauncherManager by inject()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,7 +41,10 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             MyokymiaTheme {
-                HomeScreen(permissionsManager = permissionsManager)
+                HomeScreen(
+                    permissionsManager = permissionsManager,
+                    launcherManager = launcherManager
+                )
             }
         }
     }
@@ -52,7 +59,7 @@ class MainActivity : ComponentActivity() {
             permissionsManager.requestAllPermissions()
         } else {
             Timber.d("All permissions granted, starting service...")
-            startForegroundServiceIfNeeded()
+//            startForegroundServiceIfNeeded()
         }
     }
 

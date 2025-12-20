@@ -1,6 +1,8 @@
 package com.antrov.myokymia.ui.screens.home
 
-import androidx.activity.ComponentActivity
+import android.content.Intent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
@@ -17,6 +18,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -25,25 +27,51 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.antrov.myokymia.feature.permissions.domain.model.Permission
 import com.antrov.myokymia.feature.permissions.domain.model.PermissionState
 import com.antrov.myokymia.feature.permissions.domain.model.PermissionStatus
 import com.antrov.myokymia.feature.permissions.ui.manager.PermissionsManager
+import com.antrov.myokymia.ui.manager.LauncherManager
+import kotlinx.coroutines.flow.collect
+import timber.log.Timber
 
 @Composable
 fun HomeScreen(
-    permissionsManager: PermissionsManager? = null
+    permissionsManager: PermissionsManager,
+    launcherManager: LauncherManager
 ) {
+    val context = LocalContext.current
     val viewModel = remember {
-        if (permissionsManager != null) {
-            HomeScreenViewModel(permissionsManager)
-        } else {
-            // Fallback - rzucamy wyjątek jeśli nie przekazano PermissionsManager
-            throw IllegalStateException("PermissionsManager is required for HomeScreen")
-        }
+        HomeScreenViewModel(permissionsManager)
+    }
+
+    // Launcher dla RoleManager
+    val roleManagerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        Timber.d("RoleManager result: ${result.resultCode}")
     }
 
     val permissionsState by viewModel.permissionsState.collectAsState()
+
+    LaunchedEffect(viewModel) {
+        viewModel.effect.collect { effect ->
+            when (effect) {
+                HomeScreenEffect.RequestDefaultLauncher -> {
+                    launcherManager.launchChangeDefaultLauncher(context, roleManagerLauncher)
+                }
+                HomeScreenEffect.RequestClearDefaultLauncher -> {
+                    launcherManager.launchClearDefaultLauncher(context)
+                }
+            }
+        }
+    }
+
+    LifecycleResumeEffect(Unit) {
+        viewModel.onResume()
+        onPauseOrDispose { }
+    }
 
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         Column(
@@ -77,6 +105,20 @@ fun HomeScreen(
                 enabled = !permissionsState.areAllPermissionsGranted()
             ) {
                 Text(text = "Poproś o wszystkie uprawnienia")
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+            Button(
+                onClick = { viewModel.setAsDefaultLauncher() }
+            ) {
+                Text(text = "Ustaw jako launcher")
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+            Button(
+                onClick = { viewModel.clearDefaultLauncher() }
+            ) {
+                Text(text = "Zrezygnuj z launchera")
             }
         }
     }
