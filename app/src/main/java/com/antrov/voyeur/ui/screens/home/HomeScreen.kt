@@ -185,5 +185,6 @@ private fun getPermissionDisplayName(permission: Permission): String {
         Permission.FOREGROUND_SERVICE -> "Usługa w tle"
         Permission.POST_NOTIFICATIONS -> "Powiadomienia"
         Permission.SYSTEM_ALERT_WINDOW -> "Nakładki systemowe"
+        Permission.ACCESSIBILITY_SERVICE -> "Usługa dostępności"
     }
 }

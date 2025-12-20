@@ -26,6 +26,11 @@ enum class Permission(
         manifestPermission = Manifest.permission.SYSTEM_ALERT_WINDOW,
         description = "Display overlays on top of other applications",
         isSpecialPermission = true
+    ),
+    ACCESSIBILITY_SERVICE(
+        manifestPermission = Manifest.permission.BIND_ACCESSIBILITY_SERVICE,
+        description = "Enable accessibility features for enhanced user experience",
+        isSpecialPermission = true
     );
 
     companion object {

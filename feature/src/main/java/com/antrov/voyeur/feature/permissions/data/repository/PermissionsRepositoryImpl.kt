@@ -4,11 +4,11 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
-import android.os.Build
 import android.provider.Settings
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
+import com.antrov.myokymia.feature.accessibility.core.GestureAccessibilityService
 import com.antrov.myokymia.feature.permissions.domain.model.Permission
 import com.antrov.myokymia.feature.permissions.domain.model.PermissionState
 import com.antrov.myokymia.feature.permissions.domain.model.PermissionStatus
@@ -17,7 +17,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import timber.log.Timber
-import androidx.core.net.toUri
 
 class PermissionsRepositoryImpl(
     private val activity: Activity
@@ -53,7 +52,8 @@ class PermissionsRepositoryImpl(
         }
 
         return try {
-            val currentStatus = ContextCompat.checkSelfPermission(context, permission.manifestPermission)
+            val currentStatus =
+                ContextCompat.checkSelfPermission(context, permission.manifestPermission)
             if (currentStatus == PackageManager.PERMISSION_GRANTED) {
                 true
             } else {
@@ -85,9 +85,7 @@ class PermissionsRepositoryImpl(
             Timber.d("Requesting normal permissions: ${normalPermissions.map { it.manifestPermission }}")
             val permissionArray = normalPermissions.map { it.manifestPermission }.toTypedArray()
             ActivityCompat.requestPermissions(
-                activity,
-                permissionArray,
-                MULTIPLE_PERMISSIONS_REQUEST_CODE
+                activity, permissionArray, MULTIPLE_PERMISSIONS_REQUEST_CODE
             )
         }
 
@@ -96,7 +94,9 @@ class PermissionsRepositoryImpl(
     }
 
     override fun shouldShowRequestPermissionRationale(permission: Permission): Boolean {
-        return ActivityCompat.shouldShowRequestPermissionRationale(activity, permission.manifestPermission)
+        return ActivityCompat.shouldShowRequestPermissionRationale(
+            activity, permission.manifestPermission
+        )
     }
 
     override fun openSpecialPermissionSettings(permission: Permission) {
@@ -113,7 +113,9 @@ class PermissionsRepositoryImpl(
     }
 
     private fun checkNormalPermission(permission: Permission): PermissionStatus {
-        val granted = ContextCompat.checkSelfPermission(context, permission.manifestPermission) == PackageManager.PERMISSION_GRANTED
+        val granted = ContextCompat.checkSelfPermission(
+            context, permission.manifestPermission
+        ) == PackageManager.PERMISSION_GRANTED
 
         val state = when {
             granted -> PermissionState.GRANTED
@@ -131,31 +133,31 @@ class PermissionsRepositoryImpl(
     private fun checkSpecialPermission(permission: Permission): PermissionStatus {
         val state = when (permission) {
             Permission.SYSTEM_ALERT_WINDOW -> {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                    if (Settings.canDrawOverlays(context)) {
-                        PermissionState.GRANTED
-                    } else {
-                        PermissionState.SPECIAL_PERMISSION_REQUIRED
-                    }
+                if (Settings.canDrawOverlays(context)) {
+                    PermissionState.GRANTED
                 } else {
-                    PermissionState.GRANTED // Not required on older versions
+                    PermissionState.SPECIAL_PERMISSION_REQUIRED
                 }
             }
+
+            Permission.ACCESSIBILITY_SERVICE -> if (GestureAccessibilityService.isServiceConnected) {
+                PermissionState.GRANTED
+            } else {
+                PermissionState.SPECIAL_PERMISSION_REQUIRED
+            }
+
             else -> PermissionState.NOT_REQUESTED
         }
 
         return PermissionStatus(
-            permission = permission,
-            state = state,
-            shouldShowRationale = false
+            permission = permission, state = state, shouldShowRationale = false
         )
     }
 
     private fun openOverlayPermissionSettings() {
         try {
             val intent = Intent(
-                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                "package:${context.packageName}".toUri()
+                Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:${context.packageName}".toUri()
             )
 
             activity.startActivityForResult(intent, OVERLAY_PERMISSION_REQUEST_CODE)

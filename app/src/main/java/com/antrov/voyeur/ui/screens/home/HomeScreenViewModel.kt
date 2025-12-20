@@ -110,7 +110,7 @@ class HomeScreenViewModel(
      */
     fun onResume() {
         viewModelScope.launch {
-//            permissionsManager.checkPermissions()
+            permissionsManager.checkPermissions()
             Timber.d("Resumed")
             if (overlayStateUseCase().value == OverlayState.CAPTURE) {
                 Timber.d("Capture detected. Resuming")
